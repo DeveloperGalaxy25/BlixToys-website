@@ -6605,3 +6605,133 @@ body>footer {
   #product-families .grid-4,
   #manufactured-product-range .split { grid-template-columns: 1fr; }
 }
+
+
+/* =========================================================
+   BLIXTOYS — responsive stability pass (all pages)
+   ========================================================= */
+html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+body { min-width: 320px; }
+img, video, iframe, canvas, svg { max-width: 100%; }
+.container, main, section, header, footer { min-width: 0; }
+.container { width: min(var(--max), calc(100% - 48px)); }
+h1, h2, h3, h4, p, a, li, span, small, strong, label {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.grid-2, .grid-3, .grid-4, .split, .form-layout,
+.footer-grid, .safety-cert-grid, .showcase-content,
+.product-grid, .cert-grid, .cert-gallery, .value-grid,
+.process-grid, .blix-stats-grid, .blix-infrastructure-grid {
+  min-width: 0;
+}
+.grid-2 > *, .grid-3 > *, .grid-4 > *, .split > *,
+.form-layout > *, .footer-grid > *, .showcase-content > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.site-header { width: 100%; }
+.site-header .nav { width: min(var(--max), calc(100% - 48px)); }
+.brand { min-width: 0; flex: 0 1 auto; white-space: nowrap; }
+.brand-logo { width: 34px; height: 34px; object-fit: contain; flex: 0 0 auto; }
+.menu-toggle { flex: 0 0 auto; cursor: pointer; min-width: 48px; min-height: 48px; }
+.nav-links a { white-space: normal; }
+
+@media (max-width: 950px) {
+  .nav-links { gap: 12px; }
+  .nav-links .btn { padding: 11px 14px; }
+}
+
+@media (max-width: 700px) {
+  .container { width: calc(100% - 32px); }
+  .site-header { position: sticky; top: 0; z-index: 1000; }
+  .site-header .nav { width: calc(100% - 32px); height: 70px; gap: 12px; }
+  .brand { gap: 9px; font-size: 1rem; letter-spacing: .12em; }
+  .brand-logo { width: 31px; height: 31px; }
+  .menu-toggle {
+    display: grid; place-items: center; padding: 0;
+    width: 48px; height: 48px; line-height: 1;
+    font-size: 1.55rem; background: transparent;
+  }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    width: 100%; max-height: calc(100dvh - 70px);
+    overflow-y: auto; overscroll-behavior: contain;
+    padding: 16px 20px 22px;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: rgba(8, 9, 10, .98);
+    border-bottom: 1px solid rgba(255,255,255,.16);
+    box-shadow: 0 18px 30px rgba(0,0,0,.35);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a:not(.btn) {
+    display: block; width: 100%; padding: 14px 2px;
+    border-bottom: 1px solid rgba(255,255,255,.10);
+    font-size: .95rem; line-height: 1.35;
+    white-space: normal; overflow-wrap: normal;
+  }
+  .nav-links .btn { width: 100%; margin-top: 16px; }
+  .display { font-size: clamp(2.55rem, 11vw, 4rem); line-height: .98; }
+  .h2 { font-size: clamp(2rem, 8.5vw, 3rem); line-height: 1.02; }
+  .lead { font-size: 1rem; }
+  .section { padding: 58px 0; }
+  .page-hero { padding: 44px 0 26px; }
+  .hero-grid { min-height: 0; }
+  .hero-art { max-width: calc(100% + 32px); }
+  .hero-minimal-inner { padding-top: 46px; padding-bottom: 42px; }
+  .hero-minimal-meta { flex-wrap: wrap; row-gap: 8px; }
+  .products-showcase { overflow: hidden; }
+  .products-showcase-head { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .products-carousel { width: 100%; max-width: 100%; overflow: hidden; }
+  .products-carousel-track {
+    display: flex !important; flex-flow: row nowrap !important;
+    width: 100%; max-width: 100%; min-width: 0;
+    gap: 12px !important; overflow-x: auto !important;
+    overflow-y: hidden; scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .products-showcase .products-slide,
+  .products-showcase .products-slide.category-image-card {
+    flex: 0 0 100% !important;
+    width: 100% !important; max-width: 100% !important;
+    min-width: 0 !important; min-height: 0 !important;
+    height: auto !important; aspect-ratio: 16 / 9 !important;
+    scroll-snap-align: start; box-sizing: border-box;
+    padding: 0 !important;
+  }
+  .products-showcase .category-image-card .category-card-image {
+    width: 100% !important; height: 100% !important;
+    min-width: 0 !important; min-height: 0 !important;
+    object-fit: cover !important;
+  }
+  .products-showcase .products-slide h3,
+  .products-showcase .products-slide p,
+  .products-showcase .products-slide small {
+    max-width: 100%; word-break: normal; overflow-wrap: break-word;
+  }
+  .products-carousel-controls { align-self: flex-end; }
+  .showcase-content { grid-template-columns: minmax(0,1fr); }
+  .showcase-copy, .showcase-visual { min-width: 0; width: 100%; }
+  .form-grid { grid-template-columns: minmax(0,1fr); }
+  .field.full { grid-column: auto; }
+  .contact-panel, .form-panel { min-width: 0; padding: 20px; }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .cta { padding: 26px 22px; }
+  .cta .btn { white-space: normal; }
+}
+
+@media (max-width: 420px) {
+  .container, .site-header .nav { width: calc(100% - 28px); }
+  .brand { font-size: .9rem; letter-spacing: .1em; }
+  .brand-logo { width: 29px; height: 29px; }
+  .hero-facts { gap: 0; }
+  .fact { min-width: 0; padding: 0 7px; }
+  .fact strong { font-size: .82rem; }
+  .fact span { font-size: .46rem; letter-spacing: .08em; }
+  .process-grid, .footer-grid { grid-template-columns: minmax(0,1fr); }
+  .footer-about { grid-column: auto; }
+  .safety-cert-cards { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .products-showcase .products-slide.category-image-card { aspect-ratio: 4 / 3 !important; }
+}
